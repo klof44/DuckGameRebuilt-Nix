@@ -8,7 +8,8 @@
   sdl3,
   lib,
   fna3d,
-  libGL
+  libGL,
+  imagemagick
 }:
 
 let
@@ -27,7 +28,7 @@ let
     dontConfigure = true;
     dontStrip = true;
 
-    nativeBuildInputs = [ unzip ];
+    nativeBuildInputs = [ unzip imagemagick ];
 
     sourceRoot = ".";
 
@@ -43,6 +44,8 @@ let
       ln -s /tmp/DGR_ducklog.txt $out/bin/ducklog.txt
 
       rm $out/bin/libSDL3.so.0 $out/bin/libFNA3D.so.0 $out/bin/libSDL2-2.0.so.0
+
+      magick $out/bin/Content/duckgame.ico $out/bin/Content/duckgamerebuilt.png
     '';
   };
   desktopItem = makeDesktopItem {
@@ -50,7 +53,7 @@ let
     exec = "DuckGameRebuilt";
     genericName = "Duck Game decompiled & rebuilt with some added features";
     desktopName = "Duck Game Rebuilt";
-    icon = "DuckGame"; # I know it's broken I'll deal with it later
+    icon = "duckgamerebuilt";
   };
 in
 
@@ -65,7 +68,7 @@ buildFHSEnv {
 
   extraInstallCommands = ''
     mkdir -p $out/share/{icons,applications}
-    ln -s ${DGR}/DuckGame/DuckGame.ico $out/share/icons/
+    ln -s ${DGR}/bin/Content/duckgamerebuilt.png $out/share/icons/
     ln -s ${desktopItem}/share/applications/* $out/share/applications/
   '';
 
