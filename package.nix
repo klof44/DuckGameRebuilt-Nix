@@ -38,6 +38,8 @@ let
 
     installPhase = ''
       chmod +x $out/bin/DuckGame.sh
+      ln -s /tmp/DGR_tempPlayLevel.lev $out/bin/Content/_tempPlayLevel.lev
+      ln -s /tmp/DGR_outputlog.txt $out/bin/outputlog.txt
     '';
   };
   desktopItem = makeDesktopItem {
