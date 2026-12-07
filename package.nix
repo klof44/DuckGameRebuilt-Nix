@@ -13,7 +13,7 @@
 
 let
   pname = "DuckGameRebuilt";
-  version = "1.4.8.2";
+  version = "1.4.8.5";
 
   DGR = stdenv.mkDerivation {
     inherit pname version;
@@ -41,6 +41,8 @@ let
       ln -s /tmp/DGR_tempPlayLevel.lev $out/bin/Content/_tempPlayLevel.lev
       ln -s /tmp/DGR_outputlog.txt $out/bin/outputlog.txt
       ln -s /tmp/DGR_ducklog.txt $out/bin/ducklog.txt
+
+      rm $out/bin/libSDL3.so.0 $out/bin/libFNA3D.so.0 $out/bin/libSDL2-2.0.so.0
     '';
   };
   desktopItem = makeDesktopItem {

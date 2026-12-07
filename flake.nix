@@ -2,7 +2,7 @@
   description = "Duck Game decompiled & rebuilt with some added features";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
   };
 
   outputs = { nixpkgs, self, ... }:
