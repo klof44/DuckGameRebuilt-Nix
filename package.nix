@@ -8,8 +8,7 @@
   sdl3,
   lib,
   fna3d,
-  libGL,
-  imagemagick
+  libGL
 }:
 
 let
@@ -24,11 +23,16 @@ let
       sha256 = "sha256-L3xgOSQqyOGli2R+DEgmypHTEoHQslRR0NqQfwnLp98=";
     };
 
+    icon = fetchurl {
+      url = "https://raw.githubusercontent.com/TheFlyingFoool/DuckGameRebuilt/refs/heads/master/icon.png";
+      sha256 = "sha256-MwEYbrqHG9tzQ0EhU6UPpUylDVnHzi1XUTI4KhKOY2w=";
+    };
+
     dontBuild = true;
     dontConfigure = true;
     dontStrip = true;
 
-    nativeBuildInputs = [ unzip imagemagick ];
+    nativeBuildInputs = [ unzip ];
 
     sourceRoot = ".";
 
@@ -45,7 +49,7 @@ let
 
       rm $out/bin/libSDL3.so.0 $out/bin/libFNA3D.so.0 $out/bin/libSDL2-2.0.so.0
 
-      magick $out/bin/Content/duckgame.ico $out/bin/Content/duckgamerebuilt.png
+      cp $icon $out/duckgamerebuilt.png
     '';
   };
   desktopItem = makeDesktopItem {
@@ -67,8 +71,8 @@ buildFHSEnv {
   ];
 
   extraInstallCommands = ''
-    mkdir -p $out/share/{icons,applications}
-    ln -s ${DGR}/bin/Content/duckgamerebuilt.png $out/share/icons/
+    mkdir -p $out/share/icons/hicolor/256x256/apps $out/share/applications
+    ln -s ${DGR}/duckgamerebuilt.png $out/share/icons/hicolor/256x256/apps/duckgamerebuilt.png
     ln -s ${desktopItem}/share/applications/* $out/share/applications/
   '';
 
