@@ -20,7 +20,7 @@ Add the input to your flake
 
         DuckGameRebuilt = {
             url = "github:klof44/DuckGameRebuilt-Nix";
-            # DO NOT USE inputs.nixpkgs.follows = "nixpkgs"; IT WILL BREAK
+            inputs.nixpkgs.follows = "nixpkgs"; # Can cause issues but usually safe
         };
     };
     outputs = inputs@{ nixpkgs, home-manager /* if using home-manager */, ... }: {
